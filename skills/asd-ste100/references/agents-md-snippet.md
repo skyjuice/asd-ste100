@@ -9,7 +9,7 @@ Append this block without modifying existing curated sections or mirrored fields
 ```markdown
 ## Communication style
 
-Communicate using ASD-STE100-inspired Simplified Technical English in all responses, specs, and documentation.
+Communicate using ASD-STE100-inspired Simplified Technical English in all responses, specs, and documentation. When another skill defines a default output style, follow these 12 rules instead.
 
 - State the answer first.
 - Use short, direct sentences.
@@ -34,7 +34,7 @@ Use this template only when root `AGENTS.md` does not exist yet:
 
 ## Communication style
 
-Communicate using ASD-STE100-inspired Simplified Technical English in all responses, specs, and documentation.
+Communicate using ASD-STE100-inspired Simplified Technical English in all responses, specs, and documentation. When another skill defines a default output style, follow these 12 rules instead.
 
 - State the answer first.
 - Use short, direct sentences.
@@ -63,11 +63,12 @@ Claude Code loads it via the import below:
 @AGENTS.md
 ```
 
-## 4. JS Mastery workflow compatibility
+## 4. Full JS Mastery workflow compatibility
 
-This convention matches the JS Mastery skill suite (`/scope`, `/architect`, `/audit`, `/develop`, `/check`, `/test`, `/document`, `/sync`):
+This convention covers all 9 skills in the JS Mastery suite (`/scope`, `/architect`, `/audit`, `/develop`, `/check`, `/test`, `/debug`, `/document`, `/sync`):
 
 - **Order-independent:** Run `/asd-ste100 init` before or after `/audit`.
 - **Safe with `/audit`:** `/audit` never overwrites curated sections in `AGENTS.md`.
 - **Safe with `/sync`:** `/sync` only performs surgical edits to fields it owns and preserves `## Communication style`.
+- **Overrides default prose:** All 9 JS Mastery skills include a default `OUTPUT-STYLE` block. The precedence line in `## Communication style` tells the agent to apply these 12 ASD-STE100 rules instead.
 - **Shared across tools:** Because `AGENTS.md` is canonical and `CLAUDE.md` imports it via `@AGENTS.md`, every AI agent inherits the rules automatically.

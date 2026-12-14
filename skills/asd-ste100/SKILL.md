@@ -1,7 +1,7 @@
 ---
 name: asd-ste100
 allowed-tools: Read, Write, Edit, Glob, Grep
-description: "Communicate using ASD-STE100-inspired Simplified Technical English. Use standalone in any session, bootstrap new projects by adding a canonical Communication style section to AGENTS.md (compatible with JS Mastery /scope, /audit, and /sync), or check and rewrite technical docs to match the 12 STE rules."
+description: "Communicate using ASD-STE100-inspired Simplified Technical English. Use standalone in any session, bootstrap new projects by adding a canonical Communication style section to AGENTS.md (compatible with the full JS Mastery suite: /scope, /architect, /audit, /develop, /check, /test, /debug, /document, and /sync), or check and rewrite technical docs to match the 12 STE rules."
 ---
 
 # ASD-STE100 Simplified Technical English
@@ -50,20 +50,21 @@ Use this mode whenever you create a new project or adopt this standard in an exi
 
 Read `references/agents-md-snippet.md` before writing.
 
-#### Context file rules (compatible with `/scope`, `/audit`, and `/sync`)
+#### Context file rules (compatible with the full JS Mastery suite)
 
 - **Canonical file:** Write the communication standard into root `AGENTS.md`. Every tool (Claude Code, Codex, Cursor, Antigravity, Gemini CLI) reads `AGENTS.md`.
 - **Pointer file:** Create `CLAUDE.md` with only the `@AGENTS.md` import if `CLAUDE.md` does not exist. Never duplicate content across both files.
+- **Precedence over default skill styles:** Include the precedence rule in `## Communication style` so the 12 ASD-STE100 rules override default `OUTPUT-STYLE` prose in other skills.
 - **Never overwrite curated content:**
   - If root `AGENTS.md` does not exist, create it with the minimal header and the `## Communication style` section from `references/agents-md-snippet.md`.
   - If root `AGENTS.md` exists without `## Communication style`, append the section cleanly at the end or next to existing standards.
   - If root `AGENTS.md` already has `## Communication style`, show the diff and ask permission before editing.
   - If `CLAUDE.md` exists with real content and no `AGENTS.md` exists, ask permission to migrate its content into `AGENTS.md` and replace `CLAUDE.md` with the pointer.
-- **JS Mastery workflow compatibility:**
+- **JS Mastery workflow compatibility (all 9 skills):**
   - Running `/asd-ste100 init` **before `/audit`**: `/audit` detects root `AGENTS.md` and runs gap-fill mode, preserving your curated `## Communication style` section.
   - Running `/asd-ste100 init` **after `/audit`**: appends `## Communication style` without modifying `/audit`'s mirrored fields (`## Stack`, `## Build approach`, `## Git`) or its provenance stamp.
   - During **`/sync`**: `/sync` treats `## Communication style` as curated prose and never overwrites it.
-  - During **`/scope`, `/architect`, `/develop`, `/check`, `/document`**: these skills read root `AGENTS.md` and inherit the communication standard.
+  - Across **`/scope`, `/architect`, `/develop`, `/check`, `/test`, `/debug`, and `/document`**: every skill inherits `AGENTS.md` from the agent context, and the precedence line overrides each skill's default `OUTPUT-STYLE` block.
 
 #### Bootstrap verification
 
